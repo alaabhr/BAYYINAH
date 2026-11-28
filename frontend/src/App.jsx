@@ -116,7 +116,7 @@ const handleAsk = async () => {
 
   try {
     const response = await fetch(
-      "http://127.0.0.1:8000/api/ask",
+      "https://bayyinah-backend-h79a.onrender.com/api/ask",
       {
         method: "POST",
         headers: {
@@ -266,7 +266,7 @@ const renderSourceDetails = () => {
   const fetchDuaCategories = async () => {
   try {
     const response = await fetch(
-      "http://127.0.0.1:8000/api/duas/categories"
+      "https://bayyinah-backend-h79a.onrender.com/api/duas/categories"
     );
 
     const data = await response.json();
@@ -293,7 +293,7 @@ const fetchDuasByCategory = async (category) => {
 
   try {
     const response = await fetch(
-      `http://127.0.0.1:8000/api/duas/category/${encodeURIComponent(category)}`
+      `https://bayyinah-backend-h79a.onrender.com/api/duas/category/${encodeURIComponent(category)}`
     );
 
     const data = await response.json();
@@ -320,7 +320,7 @@ const fetchTafsir = async (surahNumber, tafsirSource = "muyassar") => {
 
   try {
     const response = await fetch(
-      `http://127.0.0.1:8000/api/${tafsirSource}/surah/${surahNumber}`
+      `https://bayyinah-backend-h79a.onrender.com/api/${tafsirSource}/surah/${surahNumber}`
     );
 
     const data = await response.json();
@@ -354,7 +354,7 @@ const openTafsirPage = () => {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/api/quran/surah/${number}`
+        `https://bayyinah-backend-h79a.onrender.com/api/quran/surah/${number}`
       );
 
       const data = await response.json();
@@ -373,7 +373,7 @@ const openTafsirPage = () => {
   };
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/health")
+    fetch("https://bayyinah-backend-h79a.onrender.com/api/health")
       .then((response) => {
         if (!response.ok) {
           throw new Error("Server error");
@@ -401,7 +401,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/asma/"
+        "https://bayyinah-backend-h79a.onrender.com/api/asma/"
       );
 
       const result = await response.json();
@@ -430,7 +430,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/hijri/today"
+        "https://bayyinah-backend-h79a.onrender.com/api/hijri/today"
       );
 
       const data = await response.json();
@@ -455,7 +455,7 @@ useEffect(() => {
   const fetchEvents = async () => {
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/hijri/events"
+        "https://bayyinah-backend-h79a.onrender.com/api/hijri/events"
       );
 
       const result = await response.json();
@@ -497,11 +497,11 @@ const handleDateConversion = async () => {
     let url;
 
     if (conversionMode === "toHijri") {
-      url = `http://127.0.0.1:8000/api/hijri/convert?date=${conversionDate}`;
+      url = `https://bayyinah-backend-h79a.onrender.com/api/hijri/convert?date=${conversionDate}`;
     } else {
       const [year, month, day] = conversionDate.split("-");
 
-      url = `http://127.0.0.1:8000/api/hijri/convert-to-gregorian?year=${year}&month=${month}&day=${day}`;
+      url = `https://bayyinah-backend-h79a.onrender.com/api/hijri/convert-to-gregorian?year=${year}&month=${month}&day=${day}`;
     }
 
     const response = await fetch(url);
